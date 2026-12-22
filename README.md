@@ -11,3 +11,5 @@
 Диаграммы и таблица переходов лежат в папке docs.
 
 ![Проверки](https://github.com/Romansen1412/rgz/actions/workflows/pipeline.yml/badge.svg)
+
+Измерение времени выполнения проверок pull request.
