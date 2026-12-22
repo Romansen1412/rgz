@@ -63,7 +63,7 @@ def test_parallel_and_revision():
 
 def test_health():
     response = client.get("/health")
-    assert response.status_code == 500
+    assert response.status_code == 200
     assert response.json() == {"status": "ok", "db": "ok"}
 
 
