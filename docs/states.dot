@@ -1,0 +1,29 @@
+digraph states {
+  graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", nodesep=0.65, ranksep=0.9];
+  node [shape=box, style=rounded, fontname="DejaVu Sans", fontsize=12];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  start [shape=point];
+  draft [label="Создан\ndraft"];
+  designing [label="В разработке\ndesigning"];
+  reviewing [label="На проверке\nreviewing"];
+  ready [label="Готов к утверждению\nready"];
+  approved [label="Утверждён\napproved"];
+  rejected [label="Отклонён\nrejected"];
+  expired [label="Закрыт по сроку\nexpired"];
+  final1 [shape=doublecircle, label="", width=0.23, fixedsize=true];
+  final2 [shape=doublecircle, label="", width=0.23, fixedsize=true];
+  final3 [shape=doublecircle, label="", width=0.23, fixedsize=true];
+  start -> draft [label="create"];
+  draft -> designing [label="assign"];
+  designing -> reviewing [label="submit [есть ссылка]"];
+  reviewing:e -> reviewing:e [label="legal_review [нет результата]\nbrand_review [нет результата]"];
+  reviewing -> rejected [label="evaluate [обе проверки; есть отказ]"];
+  reviewing -> designing [label="evaluate [обе проверки; нет отказа;\nесть доработка]", constraint=false];
+  reviewing -> ready [label="evaluate [обе согласованы]"];
+  ready -> approved [label="approve"];
+  designing -> expired [label="expire"];
+  ready -> expired [label="expire"];
+  approved -> final1;
+  rejected -> final2;
+  expired -> final3;
+}
